@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOVE OUR WORLD – Learn Procedure Text (Grade VIII)</title>
+  <style>
+    :root {
+      --primary-green: #2e7d32;
+      --light-green: #e8f5e9;
+      --accent-green: #4caf50;
+      --sky-blue: #0288d1;
+      --light-blue: #e1f5fe;
+      --sun-yellow: #fbc02d;
+      --light-yellow: #fffde7;
+      --white: #ffffff;
+      --dark-text: #263238;
+      --muted-text: #546e7a;
+      --danger: #d32f2f;
+      --radius: 16px;
+      --shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(180deg, var(--light-blue) 0%, var(--light-green) 100%);
+      color: var(--dark-text);
+      min-height: 100vh;
+      padding-bottom: 80px;
+    }
+
+    /* Header & Navigation */
+    header {
+      background: var(--primary-green);
+      color: var(--white);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-badge {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+    }
+
+    nav {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 10px 15px;
+      background: var(--white);
+      border-bottom: 2px solid #c8e6c9;
+      position: sticky;
+      top: 56px;
+      z-index: 99;
+    }
+
+    nav button {
+      background: var(--light-green);
+      color: var(--primary-green);
+      border: none;
+      padding: 10px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    nav button.active, nav button:hover {
+      background: var(--primary-green);
+      color: var(--white);
+    }
+
+    /* Container & Sections */
+    .container {
+      max-width: 920px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .section {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow);
+      border-top: 5px solid var(--accent-green);
+    }
+
+    h1, h2, h3 {
+      color: var(--primary-green);
+      margin-bottom: 12px;
+    }
+
+    p {
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+      min-height: 46px;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary-green);
+      color: var(--white);
+      box-shadow: 0 4px 10px rgba(46, 125, 50, 0.3);
+    }
+
+    .btn-blue {
+      background: var(--sky-blue);
+      color: var(--white);
+    }
+
+    .btn-yellow {
+      background: var(--sun-yellow);
+      color: var(--dark-text);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: var(--white);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--primary-green);
+      color: var(--primary-green);
+    }
+
+    /* Home Hero & Floating Animation */
+    .hero {
+      text-align: center;
+      padding: 36px 20px;
+      background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .earth-illustration {
+      font-size: 5rem;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .badge-class {
+      display: inline-block;
+      background: var(--sun-yellow);
+      color: var(--dark-text);
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 20px;
+      margin-bottom: 14px;
+      font-size: 0.9rem;
+    }
+
+    .form-group {
+      margin: 16px auto;
+      max-width: 400px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 2px solid #cfd8dc;
+      border-radius: 10px;
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--sky-blue);
+    }
+
+    /* Explore Tabs */
+    .tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      padding: 10px 14px;
+      border: 2px solid var(--sky-blue);
+      background: var(--white);
+      color: var(--sky-blue);
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--sky-blue);
+      color: var(--white);
+    }
+
+    .example-box {
+      background: var(--light-blue);
+      padding: 18px;
+      border-radius: 12px;
+      border-left: 5px solid var(--sky-blue);
+    }
+
+    /* Bilingual Highlight */
+    .id-note {
+      color: var(--muted-text);
+      font-style: italic;
+      font-size: 0.92rem;
+    }
+
+    /* Vocab Grid */
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .vocab-item {
+      background: var(--light-yellow);
+      border: 2px solid #fff59d;
+      padding: 14px;
+      border-radius: 12px;
+    }
+
+    /* Sequencing List */
+    .seq-list {
+      list-style: none;
+      margin: 16px 0;
+    }
+
+    .seq-item {
+      background: #f1f8e9;
+      border: 2px solid #aed581;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .seq-controls button {
+      background: var(--primary-green);
+      color: white;
+      border: none;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-left: 4px;
+    }
+
+    /* Quiz & Listening Options */
+    .question-box {
+      background: #fafafa;
+      border: 1px solid #e0e0e0;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .option-label {
+      display: block;
+      padding: 10px 12px;
+      margin: 6px 0;
+      background: var(--white);
+      border: 1px solid #cfd8dc;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .option-label:hover {
+      background: var(--light-blue);
+    }
+
+    .feedback {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.correct {
+      display: block;
+      background: #c8e6c9;
+      color: #1b5e20;
+    }
+
+    .feedback.wrong {
+      display: block;
+      background: #ffcdd2;
+      color: #b71c1c;
+    }
+
+    /* Dashboard Summary */
+    .score-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .score-card {
+      background: var(--light-green);
+      padding: 16px;
+      border-radius: 12px;
+      text-align: center;
+      border: 2px solid var(--accent-green);
+    }
+
+    .score-card h4 {
+      font-size: 0.9rem;
+      color: var(--muted-text);
+    }
+
+    .score-card .val {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-green);
+    }
+
+    /* Teacher Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.6);
+      z-index: 200;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-content {
+      background: var(--white);
+      padding: 24px;
+      border-radius: var(--radius);
+      max-width: 750px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 0.85rem;
+    }
+
+    th, td {
+      border: 1px solid #cfd8dc;
+      padding: 8px;
+      text-align: left;
+    }
+
+    th {
+      background: var(--primary-green);
+      color: white;
+    }
+
+    @media (max-width: 600px) {
+      .brand { font-size: 1rem; }
+      .card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">🌍 LOVE OUR WORLD – Procedure Text</div>
+  <div class="student-badge" id="headerStudentInfo">Student: Guest</div>
+</header>
+
+<nav id="mainNav">
+  <button onclick="showSection('home')" class="active" data-sec="home">🏠 Home</button>
+  <button onclick="showSection('objectives')" data-sec="objectives">🎯 Objectives</button>
+  <button onclick="showSection('explore')" data-sec="explore">📘 Let's Explore</button>
+  <button onclick="showSection('listening')" data-sec="listening">🎧 Listening</button>
+  <button onclick="showSection('vocab')" data-sec="vocab">🎮 Vocab Game</button>
+  <button onclick="showSection('sequencing')" data-sec="sequencing">🧩 Sequencing</button>
+  <button onclick="showSection('speaking')" data-sec="speaking">🎤 Speaking</button>
+  <button onclick="showSection('quiz')" data-sec="quiz">📝 Quiz</button>
+  <button onclick="showSection('reflect')" data-sec="reflect">🌱 Reflect</button>
+  <button onclick="showSection('result')" data-sec="result">🏆 Result</button>
+</nav>
+
+<div class="container">
+
+  <!-- 1. HOME PAGE -->
+  <section id="home" class="section active">
+    <div class="hero">
+      <div class="badge-class">English Subject • Grade VIII Junior High School</div>
+      <div class="earth-illustration">🌍🌱🌳♻️</div>
+      <h1>LOVE OUR WORLD</h1>
+      <h3>Interactive Learning Media: Procedure Text</h3>
+      <p>Learn how to protect our Earth through clear instructions, eco-friendly actions, and meaningful English communication!</p>
+
+      <div class="form-group">
+        <label for="studentNameInput">Full Name (Nama Lengkap):</label>
+        <input type="text" id="studentNameInput" placeholder="e.g., Siti Aminah" />
+
+        <label for="studentClassInput">Class (Kelas):</label>
+        <select id="studentClassInput">
+          <option value="">-- Select Class --</option>
+          <option value="VIII-A">VIII-A</option>
+          <option value="VIII-B">VIII-B</option>
+          <option value="VIII-C">VIII-C</option>
+          <option value="VIII-D">VIII-D</option>
+          <option value="VIII-E">VIII-E</option>
+        </select>
+
+        <button class="btn btn-primary" style="width: 100%;" onclick="startLearning()">🚀 START LEARNING</button>
+      </div>
+
+      <div style="margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+        <button class="btn btn-outline" onclick="showSection('explore')">📘 Open Learning Materials</button>
+        <button class="btn btn-blue" onclick="openTeacherModal()">👩‍🏫 View Student Results (Teacher)</button>
+        <a id="spreadsheetLinkBtn" href="https://docs.google.com/spreadsheets" target="_blank" class="btn btn-yellow" style="text-decoration:none;">📊 Open Google Spreadsheet</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. LEARNING OBJECTIVES -->
+  <section id="objectives" class="section">
+    <div class="card">
+      <h2>🎯 Learning Objectives (Tujuan Pembelajaran)</h2>
+      <p>Through Mindful, Meaningful, and Joyful learning activities, you will be able to:</p>
+      <ul style="margin-left: 20px; line-height: 2;">
+        <li>✅ <strong>Identify the purpose</strong> of a procedure text. <span class="id-note">(Mengidentifikasi tujuan teks prosedur)</span></li>
+        <li>✅ <strong>Identify tools and materials</strong> needed in a procedure. <span class="id-note">(Mengidentifikasi alat dan bahan)</span></li>
+        <li>✅ <strong>Understand the sequence of instructions</strong> accurately. <span class="id-note">(Memahami urutan instruksi dengan tepat)</span></li>
+        <li>✅ <strong>Use sequencing words</strong> correctly (First, Next, Then, After that, Finally). <span class="id-note">(Menggunakan kata penghubung urutan)</span></li>
+        <li>✅ <strong>Present simple procedures orally</strong> with confidence. <span class="id-note">(Mempresentasikan prosedur sederhana secara lisan)</span></li>
+        <li>✅ <strong>Express ideas about protecting the environment</strong>. <span class="id-note">(Mengungkapkan ide untuk menjaga lingkungan)</span></li>
+      </ul>
+      <br>
+      <button class="btn btn-primary" onclick="showSection('explore')">Next: Let's Explore ➡️</button>
+    </div>
+  </section>
+
+  <!-- 3. LET'S EXPLORE – LEARNING MATERIAL -->
+  <section id="explore" class="section">
+    <div class="card">
+      <h2>📘 Let's Explore: What is Procedure Text?</h2>
+      <p><strong>Definition:</strong> Procedure text is a text that explains how to make or do something step by step.<br>
+      <span class="id-note">(Teks prosedur adalah teks yang menjelaskan cara membuat atau melakukan sesuatu secara bertahap.)</span></p>
+
+      <p><strong>Social Function / Purpose:</strong> To tell the reader or listener how to do or make something through a sequence of actions or steps.<br>
+      <span class="id-note">(Untuk memberi tahu pembaca/pendengar cara melakukan atau membuat sesuatu melalui urutan langkah.)</span></p>
+
+      <h3>🏗️ Generic Structure (Struktur Teks)</h3>
+      <ul style="margin-left: 20px; margin-bottom: 14px;">
+        <li><strong>Goal (Tujuan):</strong> Shows what will be made or done (usually the title).</li>
+        <li><strong>Materials / Ingredients / Tools (Bahan & Alat):</strong> Lists things needed to complete the procedure.</li>
+        <li><strong>Steps (Langkah-langkah):</strong> Explains the chronological instructions from start to finish.</li>
+      </ul>
+
+      <h3>🔤 Language Features (Unsur Kebahasaan)</h3>
+      <ul style="margin-left: 20px;">
+        <li><strong>Imperative Sentences (Kalimat Perintah):</strong> <em>Cut the bottle, Plant the tree, Turn off the tap.</em></li>
+        <li><strong>Action Verbs (Kata Kerja Tindakan):</strong> <em>Cut, fold, glue, dig, water, mix, wash.</em></li>
+        <li><strong>Sequencing Words (Kata Urutan):</strong> <em>First, Second, Next, Then, After that, Finally.</em></li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>🌿 Eco-Friendly Procedure Examples</h2>
+      <p>Click each topic below and press <strong>Listen</strong> to hear the pronunciation!</p>
+
+      <div class="tab-group">
+        <button class="tab-btn active" onclick="showExample(0, this)">♻️ Recycled Pencil Holder</button>
+        <button class="tab-btn" onclick="showExample(1, this)">🌳 Plant a Tree</button>
+        <button class="tab-btn" onclick="showExample(2, this)">🍂 Simple Compost</button>
+        <button class="tab-btn" onclick="showExample(3, this)">💧 Save Water at Home</button>
+      </div>
+
+      <div id="exampleDisplay" class="example-box"></div>
+
+      <div style="margin-top: 14px; display: flex; gap: 10px; flex-wrap: wrap;">
+        <button class="btn btn-blue" onclick="speakCurrentExample()">🔊 Listen to Example</button>
+        <button class="btn btn-outline" onclick="stopSpeech()">⏹️ Stop Audio</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. LISTENING CORNER -->
+  <section id="listening" class="section">
+    <div class="card">
+      <h2>🎧 Listening Corner: Recycled Pencil Holder</h2>
+      <p>Listen carefully to the audio about <strong>"How to Make a Recycled Pencil Holder"</strong>, then answer the 5 questions below.</p>
+
+      <div style="background: var(--light-blue); padding: 16px; border-radius: 12px; margin-bottom: 16px;">
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-primary" onclick="playListeningAudio()">▶️ Play</button>
+          <button class="btn btn-yellow" onclick="pauseListeningAudio()">⏸️ Pause</button>
+          <button class="btn btn-blue" onclick="replayListeningAudio()">🔄 Replay</button>
+        </div>
+        <p id="audioStatus" style="margin-top: 10px; font-size: 0.9rem; color: var(--sky-blue); font-weight: bold;">Ready to play audio.</p>
+      </div>
+
+      <div id="listeningQuestions"></div>
+
+      <button class="btn btn-primary" onclick="checkListening()">✅ Submit Listening Answers</button>
+      <div id="listeningScoreBanner" style="margin-top: 14px; font-weight: bold; font-size: 1.1rem;"></div>
+
+      <div id="transcriptBox" style="display: none; margin-top: 18px; background: var(--light-yellow); padding: 16px; border-radius: 12px; border: 1px solid #fbc02d;">
+        <h4>📜 Audio Transcript (Unlocked!)</h4>
+        <p id="transcriptText" style="margin-top: 8px;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. VOCABULARY GAMES -->
+  <section id="vocab" class="section">
+    <div class="card">
+      <h2>🎮 Vocabulary Match Game</h2>
+      <p>Match each English eco-vocabulary word with its correct Indonesian meaning or definition! (14 Words)</p>
+      <div id="vocabContainer" class="vocab-grid"></div>
+      <br>
+      <button class="btn btn-primary" onclick="checkVocab()">✅ Check Vocabulary Score</button>
+      <button class="btn btn-outline" onclick="initVocab()">🔄 Reset Game</button>
+      <div id="vocabResult" style="margin-top: 14px; font-weight: bold; font-size: 1.1rem;"></div>
+    </div>
+  </section>
+
+  <!-- 6. SEQUENCING CHALLENGE -->
+  <section id="sequencing" class="section">
+    <div class="card">
+      <h2>🧩 Sequencing Challenge: How to Plant a Tree</h2>
+      <p>Arrange the jumbled steps below into the correct chronological order using the <strong>⬆️ Up</strong> and <strong>⬇️ Down</strong> buttons!</p>
+
+      <ul id="seqList" class="seq-list"></ul>
+
+      <button class="btn btn-primary" onclick="checkSequencing()">✅ Check My Order</button>
+      <button class="btn btn-outline" onclick="initSequencing()">🔀 Shuffle Again</button>
+      <div id="seqFeedback" class="feedback"></div>
+    </div>
+  </section>
+
+  <!-- 7. SPEAKING CORNER -->
+  <section id="speaking" class="section">
+    <div class="card">
+      <h2>🎤 Speaking Corner: "Let's Save Our World!"</h2>
+      <p>Choose one environmental topic, write your short presentation script, and record your voice!</p>
+
+      <label for="speakingTopic"><strong>1. Choose Your Topic:</strong></label>
+      <select id="speakingTopic" onchange="updateSpeakingScaffold()">
+        <option value="bottle">Explain how to recycle plastic bottles</option>
+        <option value="tree">Explain how to plant a tree</option>
+        <option value="water">Explain how to save water</option>
+        <option value="compost">Explain how to make compost</option>
+      </select>
+
+      <div style="background: var(--light-green); padding: 14px; border-radius: 12px; margin-bottom: 14px;">
+        <h4>🗣️ Presentation Guide & Scaffolding:</h4>
+        <ul style="margin-left: 20px; font-size: 0.92rem; line-height: 1.6;">
+          <li><strong>Greeting:</strong> <em>"Hello everyone! Good morning."</em></li>
+          <li><strong>Goal:</strong> <span id="scaffoldGoal"></span></li>
+          <li><strong>Tools & Materials:</strong> <span id="scaffoldMaterials"></span></li>
+          <li><strong>Steps (Use sequencing words):</strong> <em>"First, ... Next, ... Then, ... Finally, ..."</em></li>
+          <li><strong>Closing Statement:</strong> <em>"That's all from me. Let's save our world! Thank you."</em></li>
+        </ul>
+      </div>
+
+      <label for="speakingScript"><strong>2. Write Your Presentation Script:</strong></label>
+      <textarea id="speakingScript" rows="5" placeholder="Write your procedure presentation here..."></textarea>
+
+      <div style="background: var(--light-blue); padding: 16px; border-radius: 12px; margin-bottom: 14px;">
+        <h4>🎙️ 3. Voice Recorder</h4>
+        <p id="recStatus" style="font-size: 0.9rem; color: var(--muted-text);">Press "Record My Voice" to start speaking.</p>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn btn-danger" id="btnRecord" onclick="startRecording()">🔴 Record My Voice</button>
+          <button class="btn btn-primary" id="btnStopRec" onclick="stopRecording()" disabled>⏹️ Stop</button>
+          <button class="btn btn-outline" id="btnRetake" onclick="retakeRecording()" disabled>🔄 Retake</button>
+        </div>
+        <audio id="audioPlayback" controls style="width: 100%; margin-top: 12px; display: none;"></audio>
+      </div>
+
+      <div style="background: var(--light-yellow); padding: 14px; border-radius: 12px; margin-bottom: 14px;">
+        <h4>☑️ Self-Assessment Checklist (Penilaian Mandiri):</h4>
+        <label style="display:block; margin: 6px 0;"><input type="checkbox" class="speak-check"> I mentioned the goal clearly.</label>
+        <label style="display:block; margin: 6px 0;"><input type="checkbox" class="speak-check"> I mentioned the tools and materials.</label>
+        <label style="display:block; margin: 6px 0;"><input type="checkbox" class="speak-check"> I used sequencing words (First, Next, Then, Finally).</label>
+        <label style="display:block; margin: 6px 0;"><input type="checkbox" class="speak-check"> I spoke clearly with confidence.</label>
+      </div>
+
+      <button class="btn btn-primary" onclick="completeSpeaking()">✅ Mark Speaking Task as Completed</button>
+      <p id="speakingSavedMsg" style="color: var(--primary-green); font-weight: bold; margin-top: 8px;"></p>
+    </div>
+  </section>
+
+  <!-- 8. INTERACTIVE QUIZ -->
+  <section id="quiz" class="section">
+    <div class="card">
+      <h2>📝 Interactive Quiz (10 Questions)</h2>
+      <p>Test your understanding of Procedure Text & Environmental Awareness!</p>
+      <div id="quizContainer"></div>
+      <button class="btn btn-primary" onclick="submitQuiz()">✅ Submit Quiz</button>
+      <button class="btn btn-outline" onclick="initQuiz()">🔄 Try Again</button>
+      <div id="quizResultBanner" style="margin-top: 16px; font-size: 1.2rem; font-weight: bold;"></div>
+    </div>
+  </section>
+
+  <!-- 9. LET'S REFLECT -->
+  <section id="reflect" class="section">
+    <div class="card">
+      <h2>🌱 Let's Reflect (Mindful & Meaningful Learning)</h2>
+      <p>Take a moment to reflect on what you learned today and how you can care for our planet.</p>
+
+      <label><strong>1. What did you learn today?</strong></label>
+      <textarea id="ref1" rows="2" placeholder="I learned about..."></textarea>
+
+      <label><strong>2. What new vocabulary did you learn?</strong></label>
+      <textarea id="ref2" rows="2" placeholder="e.g., compost, seedling, recycle..."></textarea>
+
+      <label><strong>3. Which activity did you enjoy the most?</strong></label>
+      <textarea id="ref3" rows="2" placeholder="I enjoyed..."></textarea>
+
+      <label><strong>4. How can you help protect the environment?</strong></label>
+      <textarea id="ref4" rows="2" placeholder="I can protect the environment by..."></textarea>
+
+      <label><strong>5. What will you do differently after this lesson?</strong></label>
+      <textarea id="ref5" rows="2" placeholder="After this lesson, I will..."></textarea>
+
+      <button class="btn btn-primary" onclick="saveReflection()">💾 Save Reflection & View Final Result</button>
+    </div>
+  </section>
+
+  <!-- 10. STUDENT RESULT -->
+  <section id="result" class="section">
+    <div class="card">
+      <h2>🏆 Student Learning Dashboard</h2>
+      <p><strong>Student Name:</strong> <span id="resName">-</span> | <strong>Class:</strong> <span id="resClass">-</span></p>
+
+      <div class="score-grid">
+        <div class="score-card">
+          <h4>🎧 Listening</h4>
+          <div class="val" id="resListening">0</div>
+        </div>
+        <div class="score-card">
+          <h4>🎮 Vocabulary</h4>
+          <div class="val" id="resVocab">0</div>
+        </div>
+        <div class="score-card">
+          <h4>🧩 Sequencing</h4>
+          <div class="val" id="resSeq">0</div>
+        </div>
+        <div class="score-card">
+          <h4>📝 Quiz</h4>
+          <div class="val" id="resQuiz">0</div>
+        </div>
+      </div>
+
+      <p><strong>🎤 Speaking Task Status:</strong> <span id="resSpeaking">Not Completed</span></p>
+      <div style="background: #f5f5f5; padding: 14px; border-radius: 10px; margin: 12px 0;">
+        <strong>🌱 Student Reflection Summary:</strong>
+        <p id="resReflection" style="margin-top: 6px; font-size: 0.92rem;">No reflection submitted yet.</p>
+      </div>
+
+      <button class="btn btn-primary" id="btnSyncCloud" onclick="submitToGoogleSheets()">☁️ Submit Results to Teacher (Google Sheets)</button>
+      <p id="syncStatus" style="margin-top: 12px; font-weight: bold;"></p>
+    </div>
+  </section>
+
+</div>
+
+<!-- TEACHER DASHBOARD MODAL -->
+<div id="teacherModal" class="modal">
+  <div class="modal-content">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h2>👩‍🏫 Teacher Dashboard – Student Results</h2>
+      <button class="btn btn-danger" onclick="closeTeacherModal()">✖</button>
+    </div>
+    <hr style="margin: 12px 0;">
+
+    <div id="teacherLoginBox">
+      <p>Enter Teacher PIN to view student records and protect student privacy:</p>
+      <input type="password" id="teacherPinInput" placeholder="Enter PIN (Default: 1234)" />
+      <button class="btn btn-primary" onclick="verifyTeacherPin()">🔓 Unlock Dashboard</button>
+    </div>
+
+    <div id="teacherDataBox" style="display: none;">
+      <p style="font-size: 0.9rem; color: var(--muted-text);">Data fetched securely from Google Spreadsheet:</p>
+      <button class="btn btn-blue" onclick="fetchTeacherData()">🔄 Refresh Data</button>
+      <div style="overflow-x: auto;">
+        <table id="teacherTable">
+          <thead>
+            <tr>
+              <th>Time</th>
+              <th>Name</th>
+              <th>Class</th>
+              <th>Listen</th>
+              <th>Vocab</th>
+              <th>Seq</th>
+              <th>Quiz</th>
+              <th>Speaking</th>
+              <th>Reflection</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==========================================
+  // 1. CONFIGURATION (GANTI URL WEB APP DI SINI)
+  // ==========================================
+  const APPS_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+  const SECRET_API_KEY  = "LOVE_OUR_WORLD_2026_KEY"; // Harus sama dengan Code.gs
+  const TEACHER_PIN     = "1234"; // PIN akses dashboard guru
+
+  // State Penyimpanan Nilai Siswa
+  const studentState = {
+    name: "",
+    studentClass: "",
+    listeningScore: 0,
+    vocabScore: 0,
+    sequencingScore: 0,
+    quizScore: 0,
+    speakingStatus: "Not Completed",
+    reflection: ""
+  };
+
+  // ==========================================
+  // 2. NAVIGATION & HOME LOGIC
+  // ==========================================
+  function showSection(sectionId) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(sectionId).classList.add('active');
+
+    document.querySelectorAll('#mainNav button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.sec === sectionId);
+    });
+
+    if (sectionId === 'result') updateResultDashboard();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function startLearning() {
+    const name = document.getElementById('studentNameInput').value.trim();
+    const sClass = document.getElementById('studentClassInput').value;
+
+    if (!name || !sClass) {
+      alert("Please enter your Full Name and select your Class first!");
+      return;
+    }
+
+    studentState.name = name;
+    studentState.studentClass = sClass;
+    document.getElementById('headerStudentInfo').textContent = `${name} (${sClass})`;
+    showSection('objectives');
+  }
+
+  // ==========================================
+  // 3. LET'S EXPLORE – EXAMPLES & TEXT-TO-SPEECH
+  // ==========================================
+  const examplesData = [
+    {
+      title: "How to Make a Recycled Pencil Holder",
+      icon: "♻️",
+      materials: "1 used plastic bottle, scissors, colorful paper, glue.",
+      steps: [
+        "First, wash and dry the used plastic bottle.",
+        "Next, cut the top part of the bottle carefully using scissors.",
+        "Then, wrap the bottle with colorful paper and glue it neatly.",
+        "Finally, put your pens and pencils inside your new pencil holder."
+      ]
+    },
+    {
+      title: "How to Plant a Tree",
+      icon: "🌳",
+      materials: "A young tree seedling, a small shovel, fertile soil, water.",
+      steps: [
+        "First, prepare the soil in a sunny area.",
+        "Next, dig a small hole using a shovel.",
+        "After that, put the tree seedling into the hole.",
+        "Then, cover the roots gently with soil.",
+        "Finally, water the plant enough to keep it moist."
+      ]
+    },
+    {
+      title: "How to Make a Simple Compost",
+      icon: "🍂",
+      materials: "Dry leaves, vegetable scraps, soil, a bucket with small holes, water.",
+      steps: [
+        "First, put a layer of soil at the bottom of the bucket.",
+        "Next, add vegetable scraps and dry leaves.",
+        "Then, spray a little water to keep the mixture damp.",
+        "After that, cover the bucket and stir it once a week.",
+        "Finally, after four weeks, the dark compost is ready for your plants."
+      ]
+    },
+    {
+      title: "How to Save Water at Home",
+      icon: "💧",
+      materials: "A toothbrush cup, a bucket, household water taps.",
+      steps: [
+        "First, turn off the tap while brushing your teeth.",
+        "Next, use a glass of water to rinse your mouth.",
+        "Then, take shorter showers for about five minutes.",
+        "Finally, reuse water from washing vegetables to water plants."
+      ]
+    }
+  ];
+
+  let currentExampleIdx = 0;
+
+  function showExample(index, btnElement) {
+    currentExampleIdx = index;
+    if (btnElement) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btnElement.classList.add('active');
+    }
+    const ex = examplesData[index];
+    const html = `
+      <h3>${ex.icon} Goal: ${ex.title}</h3>
+      <p><strong>Tools & Materials:</strong> ${ex.materials}</p>
+      <p><strong>Steps:</strong></p>
+      <ol style="margin-left: 20px;">
+        ${ex.steps.map(s => `<li>${s}</li>`).join('')}
+      </ol>
+    `;
+    document.getElementById('exampleDisplay').innerHTML = html;
+  }
+
+  function speakText(text, onEndCallback) {
+    if (!('speechSynthesis' in window)) {
+      alert("Sorry, your browser does not support Text-to-Speech audio. Please read the text directly.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = 'en-US';
+    utterance.rate = 0.88; // Kecepatan sedang agar jelas untuk siswa SMP
+    if (onEndCallback) utterance.onend = onEndCallback;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  function speakCurrentExample() {
+    const ex = examplesData[currentExampleIdx];
+    const fullText = `${ex.title}. Materials: ${ex.materials}. Steps: ${ex.steps.join(' ')}`;
+    speakText(fullText);
+  }
+
+  function stopSpeech() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+  }
+
+  // ==========================================
+  // 4. LISTENING CORNER
+  // ==========================================
+  const listeningScript = "Hello students! Today, let's learn how to make a recycled pencil holder to reduce plastic waste. You will need one clean plastic bottle, scissors, glue, and colored paper. First, cut the upper half of the plastic bottle carefully. Second, apply glue around the bottle. Next, wrap the colored paper around it. Finally, decorate it and put your pencils inside. Great job saving the Earth!";
+
+  const listeningQuizData = [
+    {
+      q: "1. What is the main idea of the audio?",
+      options: ["How to buy new stationery", "How to make a recycled pencil holder", "How to plant flowers in a bottle", "How to clean a classroom"],
+      ans: 1
+    },
+    {
+      q: "2. What is the environmental purpose of this activity?",
+      options: ["To increase trash", "To waste paper", "To reduce plastic waste", "To sell plastic bottles"],
+      ans: 2
+    },
+    {
+      q: "3. Which tool is needed to cut the plastic bottle?",
+      options: ["A knife", "Scissors", "A ruler", "A spoon"],
+      ans: 1
+    },
+    {
+      q: "4. What materials are mentioned in the audio?",
+      options: ["Glass jar and paint", "Plastic bottle, glue, and colored paper", "Wood and nails", "Cardboard and tape"],
+      ans: 1
+    },
+    {
+      q: "5. What should you do right after applying glue around the bottle?",
+      options: ["Cut the bottle", "Throw the bottle away", "Wrap the colored paper around it", "Wash the bottle"],
+      ans: 2
+    }
+  ];
+
+  function initListening() {
+    document.getElementById('transcriptText').textContent = listeningScript;
+    const container = document.getElementById('listeningQuestions');
+    container.innerHTML = listeningQuizData.map((item, idx) => `
+      <div class="question-box">
+        <p><strong>${item.q}</strong></p>
+        ${item.options.map((opt, oIdx) => `
+          <label class="option-label">
+            <input type="radio" name="lq_${idx}" value="${oIdx}"> ${opt}
+          </label>
+        `).join('')}
+        <div id="lfb_${idx}" class="feedback"></div>
+      </div>
+    `).join('');
+  }
+
+  function playListeningAudio() {
+    if ('speechSynthesis' in window) {
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+        document.getElementById('audioStatus').textContent = "▶️ Playing audio...";
+        return;
+      }
+      document.getElementById('audioStatus').textContent = "▶️ Playing audio...";
+      speakText(listeningScript, () => {
+        document.getElementById('audioStatus').textContent = "✅ Audio finished.";
+      });
+    } else {
+      alert("Audio not supported on this browser. Transcript unlocked below.");
+      document.getElementById('transcriptBox').style.display = 'block';
+    }
+  }
+
+  function pauseListeningAudio() {
+    if ('speechSynthesis' in window && window.speechSynthesis.speaking) {
+      window.speechSynthesis.pause();
+      document.getElementById('audioStatus').textContent = "⏸️ Audio paused.";
+    }
+  }
+
+  function replayListeningAudio() {
+    stopSpeech();
+    playListeningAudio();
+  }
+
+  function checkListening() {
+    let correct = 0;
+    listeningQuizData.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="lq_${idx}"]:checked`);
+      const fb = document.getElementById(`lfb_${idx}`);
+      if (selected && parseInt(selected.value) === item.ans) {
+        correct++;
+        fb.textContent = "✅ Correct!";
+        fb.className = "feedback correct";
+      } else {
+        fb.textContent = `❌ Incorrect. Correct answer: ${item.options[item.ans]}`;
+        fb.className = "feedback wrong";
+      }
+    });
+
+    const score = correct * 20;
+    studentState.listeningScore = score;
+    document.getElementById('listeningScoreBanner').textContent = `Your Listening Score: ${score} / 100`;
+    document.getElementById('transcriptBox').style.display = 'block';
+  }
+
+  // ==========================================
+  // 5. VOCABULARY GAMES (14 WORDS)
+  // ==========================================
+  const vocabPairs = [
+    { word: "♻️ Recycle", meaning: "Mendaur ulang barang bekas" },
+    { word: "🔄 Reuse", meaning: "Menggunakan kembali barang" },
+    { word: "📉 Reduce", meaning: "Mengurangi penggunaan sampah" },
+    { word: "✂️ Cut", meaning: "Memotong" },
+    { word: "📄 Fold", meaning: "Melipat" },
+    { word: "🧴 Glue", meaning: "Mengelem / merekatkan" },
+    { word: "🌱 Plant", meaning: "Menanam" },
+    { word: "💧 Water", meaning: "Menyiram / air" },
+    { word: "🟤 Soil", meaning: "Tanah" },
+    { word: "🍾 Bottle", meaning: "Botol" },
+    { word: "📃 Paper", meaning: "Kertas" },
+    { word: "🛍️ Plastic", meaning: "Plastik" },
+    { word: "🍂 Compost", meaning: "Pupuk kompos organik" },
+    { word: "✨ Clean", meaning: "Bersih / membersihkan" }
+  ];
+
+  function initVocab() {
+    const shuffledMeanings = [...vocabPairs].sort(() => Math.random() - 0.5);
+    const container = document.getElementById('vocabContainer');
+    container.innerHTML = vocabPairs.map((item, idx) => `
+      <div class="vocab-item">
+        <strong>${idx + 1}. ${item.word}</strong>
+        <select id="vocab_sel_${idx}" style="margin-top: 8px; margin-bottom: 4px;">
+          <option value="">-- Choose Meaning --</option>
+          ${shuffledMeanings.map(m => `<option value="${m.meaning}">${m.meaning}</option>`).join('')}
+        </select>
+        <div id="vfb_${idx}" style="font-size: 0.85rem; font-weight: bold;"></div>
+      </div>
+    `).join('');
+    document.getElementById('vocabResult').textContent = "";
+  }
+
+  function checkVocab() {
+    let correct = 0;
+    vocabPairs.forEach((item, idx) => {
+      const val = document.getElementById(`vocab_sel_${idx}`).value;
+      const fb = document.getElementById(`vfb_${idx}`);
+      if (val === item.meaning) {
+        correct++;
+        fb.textContent = "✅ Match!";
+        fb.style.color = "green";
+      } else {
+        fb.textContent = `❌ (${item.meaning})`;
+        fb.style.color = "red";
+      }
+    });
+    const score = Math.round((correct / vocabPairs.length) * 100);
+    studentState.vocabScore = score;
+    document.getElementById('vocabResult').textContent = `Vocabulary Score: ${score} / 100 (${correct}/${vocabPairs.length} correct)`;
+  }
+
+  // ==========================================
+  // 6. SEQUENCING CHALLENGE
+  // ==========================================
+  const correctSequence = [
+    "First, prepare the soil.",
+    "Next, dig a small hole.",
+    "After that, put the seedling into the hole.",
+    "Then, cover the roots with soil.",
+    "Finally, water the plant."
+  ];
+
+  let currentSequence = [];
+
+  function initSequencing() {
+    currentSequence = [...correctSequence].sort(() => Math.random() - 0.5);
+    // Pastikan tidak langsung urut saat diacak
+    if (currentSequence.join('') === correctSequence.join('')) {
+      currentSequence.reverse();
+    }
+    renderSeqList();
+    const fb = document.getElementById('seqFeedback');
+    fb.className = "feedback";
+    fb.textContent = "";
+  }
+
+  function renderSeqList() {
+    const list = document.getElementById('seqList');
+    list.innerHTML = currentSequence.map((step, idx) => `
+      <li class="seq-item">
+        <span><strong>Step ${idx + 1}:</strong> ${step}</span>
+        <div class="seq-controls">
+          <button onclick="moveSeq(${idx}, -1)" title="Move Up">⬆️</button>
+          <button onclick="moveSeq(${idx}, 1)" title="Move Down">⬇️</button>
+        </div>
+      </li>
+    `).join('');
+  }
+
+  function moveSeq(index, direction) {
+    const newIndex = index + direction;
+    if (newIndex < 0 || newIndex >= currentSequence.length) return;
+    const temp = currentSequence[index];
+    currentSequence[index] = currentSequence[newIndex];
+    currentSequence[newIndex] = temp;
+    renderSeqList();
+  }
+
+  function checkSequencing() {
+    let correctCount = 0;
+    currentSequence.forEach((step, idx) => {
+      if (step === correctSequence[idx]) correctCount++;
+    });
+
+    const score = Math.round((correctCount / correctSequence.length) * 100);
+    studentState.sequencingScore = score;
+
+    const fb = document.getElementById('seqFeedback');
+    if (score === 100) {
+      fb.textContent = "🎉 Awesome! All 5 steps are in the perfect chronological order! (Score: 100)";
+      fb.className = "feedback correct";
+    } else {
+      fb.textContent = `⚠️ You got ${correctCount} out of 5 steps in the right position (Score: ${score}). Hint: Check the sequencing words (First, Next, After that, Then, Finally)!`;
+      fb.className = "feedback wrong";
+    }
+  }
+
+  // ==========================================
+  // 7. SPEAKING CORNER (MEDIARECORDER API)
+  // ==========================================
+  const speakingScaffolds = {
+    bottle: {
+      goal: `"Today, I want to tell you how to recycle a plastic bottle into a pencil holder."`,
+      mat: `"We need a used plastic bottle, scissors, glue, and colored paper."`
+    },
+    tree: {
+      goal: `"Today, I will explain how to plant a tree in our school garden."`,
+      mat: `"The tools and materials are a tree seedling, a shovel, soil, and water."`
+    },
+    water: {
+      goal: `"Today, I want to share simple steps on how to save water at home."`,
+      mat: `"We only need a toothbrush cup and household water taps."`
+    },
+    compost: {
+      goal: `"Today, I will explain how to make simple organic compost."`,
+      mat: `"We need dry leaves, vegetable scraps, soil, water, and a bucket."`
+    }
+  };
+
+  function updateSpeakingScaffold() {
+    const topic = document.getElementById('speakingTopic').value;
+    document.getElementById('scaffoldGoal').textContent = speakingScaffolds[topic].goal;
+    document.getElementById('scaffoldMaterials').textContent = speakingScaffolds[topic].mat;
+  }
+
+  let mediaRecorder;
+  let audioChunks = [];
+
+  async function startRecording() {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      alert("Microphone recording is not supported in this browser. You can still write your script and complete the self-assessment checklist!");
+      return;
+    }
+
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      mediaRecorder = new MediaRecorder(stream);
+      audioChunks = [];
+
+      mediaRecorder.ondataavailable = e => {
+        if (e.data.size > 0) audioChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+        const audioBlob = new Blob(audioChunks, { type: 'audio/webm' });
+        const audioUrl = URL.createObjectURL(audioBlob);
+        const player = document.getElementById('audioPlayback');
+        player.src = audioUrl;
+        player.style.display = 'block';
+        document.getElementById('recStatus').textContent = "✅ Recording saved! Listen to your voice below.";
+        document.getElementById('btnRetake').disabled = false;
+      };
+
+      mediaRecorder.start();
+      document.getElementById('recStatus').textContent = "🔴 Recording... Speak clearly into your microphone!";
+      document.getElementById('btnRecord').disabled = true;
+      document.getElementById('btnStopRec').disabled = false;
+    } catch (err) {
+      alert("Microphone access denied or unavailable. Please allow microphone permission in your browser settings.");
+    }
+  }
+
+  function stopRecording() {
+    if (mediaRecorder && mediaRecorder.state !== 'inactive') {
+      mediaRecorder.stop();
+      document.getElementById('btnRecord').disabled = false;
+      document.getElementById('btnStopRec').disabled = true;
+    }
+  }
+
+  function retakeRecording() {
+    document.getElementById('audioPlayback').style.display = 'none';
+    document.getElementById('audioPlayback').src = "";
+    document.getElementById('recStatus').textContent = "Ready to record again.";
+    document.getElementById('btnRetake').disabled = true;
+  }
+
+  function completeSpeaking() {
+    const scriptText = document.getElementById('speakingScript').value.trim();
+    const checkedCount = document.querySelectorAll('.speak-check:checked').length;
+
+    if (scriptText.length < 15) {
+      alert("Please write your short presentation script first!");
+      return;
+    }
+
+    const topicText = document.getElementById('speakingTopic').options[document.getElementById('speakingTopic').selectedIndex].text;
+    studentState.speakingStatus = `Completed (${topicText} - Checklist: ${checkedCount}/4)`;
+    document.getElementById('speakingSavedMsg').textContent = `✅ Speaking task recorded as: ${studentState.speakingStatus}`;
+  }
+
+  // ==========================================
+  // 8. INTERACTIVE QUIZ (10 QUESTIONS)
+  // ==========================================
+  const quizQuestions = [
+    {
+      q: "1. What is the main purpose of a procedure text?",
+      opts: ["To entertain readers with a funny story", "To describe a person's appearance", "To explain how to make or do something step by step", "To report past historical events"],
+      ans: 2,
+      exp: "Procedure text explains how to do or make something through sequential steps."
+    },
+    {
+      q: "2. Which part of a procedure text lists the items needed?",
+      opts: ["Orientation", "Materials / Tools", "Complication", "Reorientation"],
+      ans: 1,
+      exp: "Materials/Tools list everything needed before starting the steps."
+    },
+    {
+      q: "3. Which sentence is an imperative sentence?",
+      opts: ["She is planting a tree.", "Cut the plastic bottle carefully.", "They watered the garden yesterday.", "The bottle is green."],
+      ans: 1,
+      exp: "Imperative sentences start with a base verb (Cut) to give an instruction."
+    },
+    {
+      q: "4. Identify the action verb in this sentence: 'Fold the paper into two equal parts.'",
+      opts: ["Paper", "Equal", "Fold", "Into"],
+      ans: 2,
+      exp: "'Fold' is an action verb showing physical activity."
+    },
+    {
+      q: "5. Which word is best used to start the last step of a procedure?",
+      opts: ["First", "Next", "Finally", "Before"],
+      ans: 2,
+      exp: "'Finally' signals the concluding step in a sequence."
+    },
+    {
+      q: "6. '_____ the roots with fertile soil.' Choose the right verb.",
+      opts: ["Cover", "Covers", "Covered", "Covering"],
+      ans: 0,
+      exp: "Instructions use the base form of the verb (Verb 1): 'Cover'."
+    },
+    {
+      q: "7. Why should we turn off the tap while brushing our teeth?",
+      opts: ["To make the bathroom noisy", "To save clean water", "To break the tap", "To waste electricity"],
+      ans: 1,
+      exp: "Turning off the tap prevents wasting liters of clean water."
+    },
+    {
+      q: "8. Which item is organic and suitable for making compost?",
+      opts: ["Plastic bags", "Glass bottles", "Vegetable scraps and dry leaves", "Aluminum cans"],
+      ans: 2,
+      exp: "Organic waste like leaves and vegetable scraps decomposes into nutrient-rich compost."
+    },
+    {
+      q: "9. If someone says: 'First, prepare the soil. Next, dig a small hole.' What should you do second?",
+      opts: ["Water the plant", "Prepare the soil", "Dig a small hole", "Cut the leaves"],
+      ans: 2,
+      exp: "'Next' indicates the second step: dig a small hole."
+    },
+    {
+      q: "10. Turning used plastic bottles into pencil holders is an example of...",
+      opts: ["Littering", "Recycling / Upcycling", "Deforestation", "Pollution"],
+      ans: 1,
+      exp: "Transforming waste into useful items reduces plastic pollution."
+    }
+  ];
+
+  function initQuiz() {
+    const container = document.getElementById('quizContainer');
+    container.innerHTML = quizQuestions.map((item, idx) => `
+      <div class="question-box">
+        <p><strong>${item.q}</strong></p>
+        ${item.opts.map((opt, oIdx) => `
+          <label class="option-label">
+            <input type="radio" name="qz_${idx}" value="${oIdx}"> ${opt}
+          </label>
+        `).join('')}
+        <div id="qfb_${idx}" class="feedback"></div>
+      </div>
+    `).join('');
+    document.getElementById('quizResultBanner').textContent = "";
+  }
+
+  function submitQuiz() {
+    let correct = 0;
+    quizQuestions.forEach((item, idx) => {
+      const selected = document.querySelector(`input[name="qz_${idx}"]:checked`);
+      const fb = document.getElementById(`qfb_${idx}`);
+      if (selected && parseInt(selected.value) === item.ans) {
+        correct++;
+        fb.textContent = `✅ Correct! ${item.exp}`;
+        fb.className = "feedback correct";
+      } else {
+        fb.textContent = `❌ Incorrect. Answer: ${item.opts[item.ans]}. (${item.exp})`;
+        fb.className = "feedback wrong";
+      }
+    });
+
+    const score = correct * 10;
+    studentState.quizScore = score;
+    document.getElementById('quizResultBanner').textContent = `Final Quiz Score: ${score} / 100`;
+  }
+
+  // ==========================================
+  // 9. REFLECTION & 10. RESULT DASHBOARD
+  // ==========================================
+  function saveReflection() {
+    const r1 = document.getElementById('ref1').value.trim();
+    const r2 = document.getElementById('ref2').value.trim();
+    const r3 = document.getElementById('ref3').value.trim();
+    const r4 = document.getElementById('ref4').value.trim();
+    const r5 = document.getElementById('ref5').value.trim();
+
+    if (!r1 || !r4) {
+      alert("Please fill in at least question 1 and question 4 to complete your reflection!");
+      return;
+    }
+
+    studentState.reflection = `Learned: ${r1} | Vocab: ${r2} | Favorite: ${r3} | Action: ${r4} | Future: ${r5}`;
+    showSection('result');
+  }
+
+  function updateResultDashboard() {
+    document.getElementById('resName').textContent = studentState.name || "Guest (Please fill name on Home)";
+    document.getElementById('resClass').textContent = studentState.studentClass || "-";
+    document.getElementById('resListening').textContent = studentState.listeningScore;
+    document.getElementById('resVocab').textContent = studentState.vocabScore;
+    document.getElementById('resSeq').textContent = studentState.sequencingScore;
+    document.getElementById('resQuiz').textContent = studentState.quizScore;
+    document.getElementById('resSpeaking').textContent = studentState.speakingStatus;
+    document.getElementById('resReflection').textContent = studentState.reflection || "No reflection submitted yet.";
+  }
+
+  // ==========================================
+  // 11. GOOGLE APPS SCRIPT INTEGRATION
+  // ==========================================
+  async function submitToGoogleSheets() {
+    if (!studentState.name || !studentState.studentClass) {
+      alert("Please go to Home and enter your Name & Class before submitting!");
+      showSection('home');
+      return;
+    }
+
+    if (APPS_SCRIPT_URL.includes("PASTE_YOUR")) {
+      alert("Teacher Setup Required: Please paste the Google Apps Script Web App URL in index.html.");
+      return;
+    }
+
+    const btn = document.getElementById('btnSyncCloud');
+    const status = document.getElementById('syncStatus');
+    btn.disabled = true;
+    status.style.color = "var(--sky-blue)";
+    status.textContent = "⏳ Sending your scores to Google Sheets...";
+
+    const payload = {
+      apiKey: SECRET_API_KEY,
+      studentName: studentState.name,
+      studentClass: studentState.studentClass,
+      listeningScore: studentState.listeningScore,
+      vocabScore: studentState.vocabScore,
+      sequencingScore: studentState.sequencingScore,
+      quizScore: studentState.quizScore,
+      speakingStatus: studentState.speakingStatus,
+      reflection: studentState.reflection || "-"
+    };
+
+    try {
+      // Menggunakan text/plain agar terhindar dari CORS preflight issue pada Apps Script
+      const response = await fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+
+      const result = await response.json();
+      if (result.status === "success") {
+        status.style.color = "var(--primary-green)";
+        status.textContent = "✅ Success! Your learning results have been saved to the teacher's spreadsheet.";
+      } else {
+        throw new Error(result.message || "Unknown error");
+      }
+    } catch (error) {
+      status.style.color = "var(--danger)";
+      status.textContent = "❌ Failed to send data: " + error.message;
+      btn.disabled = false;
+    }
+  }
+
+  // ==========================================
+  // 12. TEACHER DASHBOARD (PROTECTED)
+  // ==========================================
+  function openTeacherModal() {
+    document.getElementById('teacherModal').style.display = 'flex';
+  }
+
+  function closeTeacherModal() {
+    document.getElementById('teacherModal').style.display = 'none';
+  }
+
+  function verifyTeacherPin() {
+    const inputPin = document.getElementById('teacherPinInput').value;
+    if (inputPin === TEACHER_PIN) {
+      document.getElementById('teacherLoginBox').style.display = 'none';
+      document.getElementById('teacherDataBox').style.display = 'block';
+      fetchTeacherData();
+    } else {
+      alert("Incorrect Teacher PIN!");
+    }
+  }
+
+  async function fetchTeacherData() {
+    if (APPS_SCRIPT_URL.includes("PASTE_YOUR")) {
+      alert("Apps Script URL is not configured yet.");
+      return;
+    }
+
+    const tbody = document.querySelector('#teacherTable tbody');
+    tbody.innerHTML = `<tr><td colspan="9">Loading student records...</td></tr>`;
+
+    try {
+      const url = `${APPS_SCRIPT_URL}?action=getResults&pin=${encodeURIComponent(TEACHER_PIN)}`;
+      const res = await fetch(url);
+      const data = await res.json();
+
+      if (data.status === "success") {
+        if (data.records.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="9">No student submissions yet.</td></tr>`;
+          return;
+        }
+        tbody.innerHTML = data.records.map(row => `
+          <tr>
+            <td>${row.timestamp}</td>
+            <td>${row.name}</td>
+            <td>${row.class}</td>
+            <td>${row.listening}</td>
+            <td>${row.vocab}</td>
+            <td>${row.sequencing}</td>
+            <td>${row.quiz}</td>
+            <td>${row.speaking}</td>
+            <td>${row.reflection}</td>
+          </tr>
+        `).join('');
+      } else {
+        tbody.innerHTML = `<tr><td colspan="9">Access Denied: ${data.message}</td></tr>`;
+      }
+    } catch (err) {
+      tbody.innerHTML = `<tr><td colspan="9">Error loading data: ${err.message}</td></tr>`;
+    }
+  }
+
+  // Initialize All Interactive Modules on Page Load
+  window.onload = () => {
+    showExample(0);
+    initListening();
+    initVocab();
+    initSequencing();
+    updateSpeakingScaffold();
+    initQuiz();
+  };
+</script>
+
+</body>
+</html>
